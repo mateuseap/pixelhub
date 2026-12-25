@@ -16,6 +16,9 @@ RUN pnpm --filter @pixelhub/client build
 
 FROM nginx:alpine AS runner
 
+# What Alpine fixed since the base was built.
+RUN apk upgrade --no-cache
+
 COPY --from=builder /build/client/dist /usr/share/nginx/html
 COPY docker/nginx/nginx.client.conf /etc/nginx/conf.d/default.conf
 
