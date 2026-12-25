@@ -35,6 +35,7 @@ jobs:
           context: .
           file: docker/Dockerfile.${{ matrix.component }}
           push: true
+          no-cache: ${{ github.event_name == 'workflow_dispatch' }} # asked for: from nothing, on a base of today
           tags: |
             ghcr.io/mateuseap/pixelhub-${{ matrix.component }}:latest
             ghcr.io/mateuseap/pixelhub-${{ matrix.component }}:${{ github.sha }}
