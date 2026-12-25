@@ -5,6 +5,7 @@ WORKDIR /build
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY shared/package.json ./shared/
 COPY server/package.json ./server/
+COPY server/nanoid ./server/nanoid/
 
 RUN npm install -g pnpm@8 && pnpm install --frozen-lockfile
 
