@@ -1,0 +1,12 @@
+# Core presses this when its owner asks for the known vulnerabilities of this app to go away. What it does is in homelab, the same for every repository.
+name: Fix vulnerabilities
+
+on: workflow_dispatch
+
+permissions: { contents: write, pull-requests: write, actions: write }
+
+concurrency: fix
+
+jobs:
+  fix:
+    uses: mateuseap/homelab/.github/workflows/repair.yml@main

@@ -14,9 +14,15 @@ COPY server/ ./server/
 RUN pnpm --filter @pixelhub/shared build
 RUN pnpm --filter @pixelhub/server build
 
+# Only what runs goes to the image, without what builds and tests it.
+RUN rm -rf node_modules shared/node_modules server/node_modules && pnpm install --frozen-lockfile --prod --filter @pixelhub/server...
+
 FROM node:20-alpine AS runner
 
 WORKDIR /app
+
+# What Alpine fixed since the base was built. Nothing here installs packages, so the installers of the base leave too.
+RUN apk upgrade --no-cache && rm -rf /usr/local/lib/node_modules /opt/yarn-*
 
 COPY --from=builder /build/node_modules ./node_modules
 COPY --from=builder /build/shared ./shared
